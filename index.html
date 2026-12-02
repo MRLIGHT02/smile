@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just a Small Reminder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-warm: #f3ede3;
+      --text: #221f1c;
+      --muted: #6c655e;
+      --accent: #b86b52;
+      --accent-soft: #efe1da;
+      --border: #e6dfd5;
+      --shadow: 0 14px 40px rgba(34, 31, 28, 0.07);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding: 0 20px 80px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Header / Hero */
+    header {
+      text-align: center;
+      padding: 64px 0 42px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(2.3rem, 5vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      max-width: 560px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    /* Comparison Section */
+    .compare-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 36px;
+    }
+
+    .compare-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .compare-header h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 400;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--surface-warm);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .view-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .view-toggle button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Side-by-side grid */
+    .side-by-side {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .photo-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-wrap {
+      position: relative;
+      aspect-ratio: 4 / 4.2;
+      overflow: hidden;
+      background: #e9e2d8;
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .photo-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(34, 31, 28, 0.72);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .photo-tag.happy {
+      background: rgba(184, 107, 82, 0.9);
+    }
+
+    .photo-caption {
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .photo-caption strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+      font-weight: 600;
+    }
+
+    /* Interactive Slider */
+    .slider-wrap {
+      display: none;
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      aspect-ratio: 4 / 4.2;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+    }
+
+    .slider-wrap.active {
+      display: block;
+    }
+
+    .side-by-side.hidden {
+      display: none;
+    }
+
+    .slider-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      pointer-events: none;
+    }
+
+    .slider-after {
+      clip-path: inset(0 0 0 50%);
+    }
+
+    .slider-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.35);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .slider-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      font-size: 0.95rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .slider-label {
+      position: absolute;
+      bottom: 14px;
+      background: rgba(34, 31, 28, 0.72);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .slider-label.left {
+      left: 14px;
+    }
+
+    .slider-label.right {
+      right: 14px;
+      background: rgba(184, 107, 82, 0.9);
+    }
+
+    .compare-note {
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: var(--surface-warm);
+      border-radius: 14px;
+      font-size: 0.96rem;
+      color: var(--text);
+      text-align: center;
+    }
+
+    /* Three Pillars */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(34, 31, 28, 0.04);
+    }
+
+    .info-card .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .info-card h3 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 400;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .info-card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* Support Footer Card */
+    .support-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .support-card h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .support-card p {
+      max-width: 580px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .gentle-btn {
+      background: var(--text);
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .gentle-btn:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .extra-note {
+      margin-top: 18px;
+      font-size: 0.94rem;
+      color: var(--accent);
+      font-weight: 500;
+      min-height: 24px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .extra-note.visible {
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 44px 0 28px;
+      }
+
+      .compare-section {
+        padding: 20px;
+      }
+
+      .side-by-side,
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="pill">Just a quick reminder</span>
+      <h1>You look way better when you're <em>smiling</em>.</h1>
+      <p class="subtitle">
+        Bad days happen and it's completely okay to let it out. Just don't forget who you are once the heavy moment passes.
+      </p>
+    </header>
+
+    <section class="compare-section" aria-label="Mood and smile comparison">
+      <div class="compare-header">
+        <h2>See the difference yourself</h2>
+        <div class="view-toggle" role="tablist" aria-label="Comparison view mode">
+          <button type="button" class="active" data-mode="side" aria-selected="true">Side by Side</button>
+          <button type="button" data-mode="slider" aria-selected="false">Slide Compare</button>
+        </div>
+      </div>
+
+      <div class="side-by-side" id="sideBySide">
+        <figure class="photo-card">
+          <div class="photo-wrap">
+            <img src="crying.jpg" alt="When things feel heavy" />
+            <span class="photo-tag">Heavy moment</span>
+          </div>
+          <figcaption class="photo-caption">
+            <strong>When everything feels like too much</strong>
+            Even on tough days, it's okay to pause and feel it — just don't stay stuck here.
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <div class="photo-wrap">
+            <img src="happy.jpg" alt="Smiling and relaxed" />
+            <span class="photo-tag happy">When you're happy</span>
+          </div>
+          <figcaption class="photo-caption">
+            <strong>When you're genuinely smiling</strong>
+            Look at how effortlessly brighter, calmer, and prettier your whole face looks here.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="slider-wrap" id="sliderWrap" aria-label="Drag to compare crying and happy photos">
+        <img src="assets/crying.jpg" alt="Heavy moment" />
+        <img src="assets/happy.jpg" alt="Happy and smiling" class="slider-after" id="sliderAfter" />
+        <div class="slider-divider" id="sliderDivider"></div>
+        <div class="slider-handle" id="sliderHandle">↔</div>
+        <span class="slider-label left">Heavy moment</span>
+        <span class="slider-label right">Happy you</span>
+      </div>
+
+      <p class="compare-note">
+        Seriously — look at the difference. You look so much prettier when you're genuinely happy. That calm smile suits you way more than stress ever could.
+      </p>
+    </section>
+
+    <section class="cards-grid" aria-label="A few honest things about you">
+      <article class="info-card">
+        <div class="eyebrow">Your Beauty</div>
+        <h3>Effortless, without trying</h3>
+        <p>
+          It's not about dressing up or posing. It's the warmth in your eyes and the way your whole face lights up the second you feel at ease.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="eyebrow">Your Confidence</div>
+        <h3>Stronger than you think</h3>
+        <p>
+          Even when things get exhausting, you still show up and keep going. That quiet resilience you carry is something genuinely admirable.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="eyebrow">Always Here</div>
+        <h3>You don't have to do it alone</h3>
+        <p>
+          Whenever a day feels too loud or too heavy, I'm right here in your corner — to listen, back you up, and remind you to smile again.
+        </p>
+      </article>
+    </section>
+
+    <section class="support-card">
+      <h2>One rough day doesn't define you.</h2>
+      <p>
+        Take a breath, drink some water, and give yourself a little grace tonight. I just want to be someone who brings a smile to your face — and whenever you need support, I'm right here.
+      </p>
+      <button type="button" class="gentle-btn" id="noteBtn">A small note for you</button>
+      <div class="extra-note" id="extraNote" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".view-toggle button");
+    const sideBySide = document.getElementById("sideBySide");
+    const sliderWrap = document.getElementById("sliderWrap");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+
+        const mode = btn.dataset.mode;
+        if (mode === "slider") {
+          sideBySide.classList.add("hidden");
+          sliderWrap.classList.add("active");
+        } else {
+          sliderWrap.classList.remove("active");
+          sideBySide.classList.remove("hidden");
+        }
+      });
+    });
+
+    // Drag slider logic
+    const sliderAfter = document.getElementById("sliderAfter");
+    const sliderDivider = document.getElementById("sliderDivider");
+    const sliderHandle = document.getElementById("sliderHandle");
+    let dragging = false;
+
+    function updateSlider(clientX) {
+      const rect = sliderWrap.getBoundingClientRect();
+      let pct = ((clientX - rect.left) / rect.width) * 100;
+      pct = Math.max(5, Math.min(95, pct));
+      sliderAfter.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      sliderDivider.style.left = `${pct}%`;
+      sliderHandle.style.left = `${pct}%`;
+    }
+
+    sliderWrap.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      sliderWrap.setPointerCapture(e.pointerId);
+      updateSlider(e.clientX);
+    });
+
+    sliderWrap.addEventListener("pointermove", (e) => {
+      if (dragging) updateSlider(e.clientX);
+    });
+
+    sliderWrap.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+
+    // Gentle note button
+    const notes = [
+      "You're doing better than you think — smile a little, it really suits you.",
+      "No matter how messy today felt, tomorrow is a fresh start. I've got your back.",
+      "You don't always have to be strong. It's okay to lean on someone when you need to."
+    ];
+    let noteIndex = 0;
+    const noteBtn = document.getElementById("noteBtn");
+    const extraNote = document.getElementById("extraNote");
+
+    noteBtn.addEventListener("click", () => {
+      extraNote.textContent = notes[noteIndex % notes.length];
+      extraNote.classList.add("visible");
+      noteIndex++;
+    });
+  </script>
+</body>
+  </html>
